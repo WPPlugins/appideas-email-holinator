@@ -1,0 +1,5 @@
+.aieh-loading-spinner {
+	display: flex;
+	justify-content: center;
+	padding: var( --aieh-spacing-lg );
+}

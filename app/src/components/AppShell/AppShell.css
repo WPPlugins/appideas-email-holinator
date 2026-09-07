@@ -1,0 +1,102 @@
+.aieh-app-shell {
+	max-width: var( --aieh-content-max-width );
+	margin: var( --aieh-spacing-lg ) auto;
+}
+
+/* The panel is the app's one opaque surface on the transparent admin canvas. */
+.aieh-app-shell__card {
+	--bs-card-spacer-x: var( --aieh-spacing-lg );
+	--bs-card-spacer-y: var( --aieh-spacing-lg );
+
+	/* A distinctly toned cap makes the tab strip read as chrome and the active tab pop out of it. */
+	--bs-card-cap-bg: var( --bs-tertiary-bg );
+
+	box-shadow: 0 1px 2px rgb( 0 0 0 / 6% );
+}
+
+/* A row, so the product mark sits at the far end of the tab strip rather than below it. */
+.aieh-app-shell__header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var( --aieh-spacing-md );
+	padding-bottom: 0;
+}
+
+/*
+ * Custom properties, not descendant rules: Bootstrap's `.nav-tabs .nav-link`
+ * outweighs a single-class override, but these inherit down to it. Inactive
+ * tabs drop the link blue so the row reads as navigation rather than prose links.
+ */
+.aieh-app-shell__tabs {
+	--bs-nav-link-font-size: 0.9375rem;
+	--bs-nav-link-font-weight: 500;
+	--bs-nav-link-padding-x: 1.125rem;
+	--bs-nav-link-padding-y: 0.625rem;
+	--bs-nav-link-color: var( --bs-secondary-color );
+	--bs-nav-link-hover-color: var( --bs-body-color );
+	--bs-nav-tabs-link-active-color: var( --bs-body-color );
+}
+
+/* NavLink sets its own `active` class, so the emphasis is mirrored onto it. */
+.aieh-app-shell__tab.active {
+	box-shadow: inset 0 3px 0 var( --bs-primary );
+	font-weight: 600;
+}
+
+.aieh-app-shell__brand {
+	display: flex;
+	align-items: center;
+	gap: var( --aieh-spacing-sm );
+	padding-bottom: var( --aieh-spacing-sm );
+	color: var( --bs-secondary-color );
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* The clickable part of the brand — icon and name only, not the version — so
+ * the link's own flex row can centre them on the icon with the same rule
+ * that centres this whole block on the tab strip beside it. */
+.aieh-app-shell__brand-link {
+	display: flex;
+	align-items: center;
+	gap: var( --aieh-spacing-sm );
+	color: inherit;
+	text-decoration: none;
+}
+
+.aieh-app-shell__brand-link:hover,
+.aieh-app-shell__brand-link:focus-visible {
+	text-decoration: underline;
+}
+
+.aieh-app-shell__icon {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+
+/*
+ * A bare text node and the version span next to it are each sized by their
+ * own font's default line-height, which does not match the icon's — pinning
+ * both to a tight, equal line-height is what makes align-items: center land
+ * them on the same visual centre as the icon instead of two different ones.
+ */
+.aieh-app-shell__name,
+.aieh-app-shell__version {
+	line-height: 1;
+}
+
+/*
+ * No opacity here: --bs-secondary-color (inherited from .aieh-app-shell__brand)
+ * is already Bootstrap's own translucent muted tone — stacking a second fade on
+ * top of it compounds to a contrast ratio that fails WCAG AA against the header.
+ */
+.aieh-app-shell__version {
+	font-size: 0.75rem;
+	font-weight: 400;
+}
+
+.aieh-app-shell__content {
+	padding-top: var( --aieh-spacing-md );
+}

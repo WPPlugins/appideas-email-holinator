@@ -1,0 +1,7 @@
+.aieh-confirm-dialog .modal-dialog {
+	max-width: 30rem;
+}
+
+.aieh-confirm-dialog__body {
+	overflow-wrap: anywhere;
+}

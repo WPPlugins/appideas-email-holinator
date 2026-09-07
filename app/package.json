@@ -1,0 +1,58 @@
+{
+  "name": "appideas-email-holinator-app",
+  "version": "1.3.2",
+  "description": "React admin SPA for the APPideas Email Holinator plugin",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode production",
+    "start": "webpack --mode development --watch",
+    "package": "npm run build && bash scripts/package.sh",
+    "package:wp": "npm run build && bash scripts/package-wporg.sh",
+    "lint:php": "../vendor/bin/phpcs --standard=../.phpcs.xml.dist",
+    "lint:php-fix": "../vendor/bin/phpcbf --standard=../.phpcs.xml.dist",
+    "lint:js": "wp-scripts lint-js src/",
+    "lint:js-fix": "wp-scripts lint-js --fix src/",
+    "lint": "npm run lint:php && npm run lint:js",
+    "test:php": "../vendor/bin/phpunit --configuration ../phpunit.xml.dist",
+    "test:php-crap": "php -d pcov.enabled=1 -d pcov.directory=../inc ../vendor/bin/phpunit --configuration ../phpunit.xml.dist --coverage-crap4j ../coverage/crap4j.xml",
+    "test:js": "jest --config ../tests/js/jest.config.js",
+    "test:js-watch": "jest --config ../tests/js/jest.config.js --watch",
+    "test:js-coverage": "jest --config ../tests/js/jest.config.js --coverage",
+    "test": "npm run test:php && npm run test:js",
+    "e2e:install": "cd ../tests/e2e && npm install && npx playwright install chromium",
+    "test:e2e": "npm run build && cd ../tests/e2e && npm test",
+    "e2e:up": "cd ../tests/e2e && npm run up",
+    "e2e:down": "cd ../tests/e2e && npm run down",
+    "e2e:status": "cd ../tests/e2e && npm run status",
+    "e2e:report": "cd ../tests/e2e && npm run report"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "react": "^18.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-bootstrap-icons": "^1.11.6",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.9",
+    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-react": "^7.26.3",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@wordpress/scripts": "^30.11.0",
+    "babel-loader": "^9.2.1",
+    "css-loader": "^7.1.2",
+    "jest-axe": "^11.0.0",
+    "mini-css-extract-plugin": "^2.9.2",
+    "postcss-prefix-selector": "^2.1.1",
+    "typescript": "^5.7.2",
+    "webpack": "^5.98.0",
+    "webpack-cli": "^6.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

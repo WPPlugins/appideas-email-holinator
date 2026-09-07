@@ -1,0 +1,24 @@
+/*
+ * The table meets the panel's edges: the card body's gutter is pulled back so a
+ * full-bleed table reads as part of the panel rather than as a box inside it.
+ */
+.aieh-log {
+	margin: 0 calc( -1 * var( --aieh-spacing-lg ) );
+}
+
+.aieh-log__empty {
+	margin: 0;
+	padding: var( --aieh-spacing-lg );
+	color: var( --bs-secondary-color );
+}
+
+.aieh-log__pager {
+	justify-content: flex-end;
+	margin: var( --aieh-spacing-md ) var( --aieh-spacing-lg ) 0;
+}
+
+/* The page counter is a label between two controls, not a control of its own. */
+.aieh-log__pager .page-item.disabled .page-link {
+	background-color: transparent;
+	color: var( --bs-secondary-color );
+}

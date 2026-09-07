@@ -1,0 +1,10 @@
+/* A steady width so a column of badges reads as a column rather than a ragged edge. */
+.aieh-status-badge {
+	min-width: 4.5rem;
+	font-weight: 600;
+}
+
+/* Bootstrap's warning is a pale yellow, and white on it fails contrast outright. */
+.aieh-status-badge.bg-warning {
+	color: var( --bs-dark );
+}

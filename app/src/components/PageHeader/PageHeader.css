@@ -1,0 +1,8 @@
+.aieh-page-header {
+	margin-bottom: var( --aieh-spacing-md );
+}
+
+.aieh-page-header__description {
+	margin: 0;
+	color: var( --bs-secondary-color );
+}

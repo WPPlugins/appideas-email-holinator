@@ -1,0 +1,228 @@
+/*
+ * A dialog is positioned against the viewport, not the page, and wp-admin's
+ * toolbar is fixed across the top of it — so Bootstrap's own 1.75rem lands this
+ * one underneath the toolbar rather than below it. Enough to clear the 46px the
+ * toolbar takes at core's phone breakpoint, and to leave air at the 32px it
+ * takes everywhere else.
+ */
+.aieh-message-modal .modal-dialog {
+	max-width: 56rem;
+	margin-top: 4.5rem;
+}
+
+/*
+ * `scrollable` caps the dialog's own height and makes .modal-body the one
+ * scrolling region — see the docblock on MessageModal for why. Bootstrap
+ * computes that cap from --bs-modal-margin doubled, which is the *default*
+ * symmetric margin; this dialog's real margin is asymmetric (4.5rem to clear
+ * the toolbar, a smaller gap left below), so the cap is restated in the same
+ * real terms rather than left to a variable that no longer describes it.
+ */
+.aieh-message-modal .modal-dialog-scrollable {
+	height: calc( 100vh - 4.5rem - 1.5rem );
+}
+
+/* A long subject wraps rather than pushing the actions off the header. */
+.aieh-message-modal__subject {
+	overflow-wrap: anywhere;
+}
+
+/*
+ * Replaces Modal.Header's own `closeButton`: that prop appends the close
+ * button after every other child, which would centre Resend/Print between the
+ * title and the close button rather than sitting snug beside it. One action
+ * group, rendered by hand, keeps all three together at the header's trailing
+ * edge — this build's Bootstrap does not set `justify-content` on
+ * `.modal-header` itself, only `margin-inline-start: auto` on `.btn-close`,
+ * which only pushes the close button to the edge of *its own* parent. Once
+ * that parent is our action group rather than the header, the header needs
+ * the space-between explicitly, or the whole group — including the close
+ * button — just sits flush after the title with the rest of the header empty.
+ */
+.aieh-message-modal .modal-header {
+	justify-content: space-between;
+}
+
+.aieh-message-modal__actions {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var( --aieh-spacing-sm );
+}
+
+/* A bare icon: no border, no fill, and no box until it is hovered or focused. */
+.aieh-message-modal__action.btn {
+	padding: 0.25rem;
+	border: 0;
+	color: var( --bs-secondary-color );
+	line-height: 1;
+	text-decoration: none;
+}
+
+.aieh-message-modal__action.btn:hover,
+.aieh-message-modal__action.btn:focus-visible {
+	color: var( --bs-primary );
+}
+
+.aieh-message-modal__action.btn:disabled {
+	opacity: 0.4;
+}
+
+/* The frame and the text block own their own gutters, so the body has none. */
+.aieh-message-modal__body {
+	padding: 0;
+}
+
+/*
+ * The message header, which stays put while the message scrolls under it. It is
+ * outside the scrolling region rather than stuck to the top of it — same effect,
+ * and nothing to come unstuck.
+ */
+.aieh-message-modal__meta {
+	margin: 0;
+	padding: var( --aieh-spacing-md ) var( --aieh-spacing-lg );
+	border-bottom: 1px solid var( --bs-border-color );
+	background-color: var( --bs-tertiary-bg );
+	font-size: 0.875rem;
+}
+
+.aieh-message-modal__row {
+	display: flex;
+	gap: var( --aieh-spacing-sm );
+	align-items: baseline;
+}
+
+.aieh-message-modal__row + .aieh-message-modal__row {
+	margin-top: 0.25rem;
+}
+
+/* A fixed label column keeps every value on one left edge. */
+.aieh-message-modal__label {
+	flex: 0 0 5.5rem;
+	color: var( --bs-secondary-color );
+	font-weight: 600;
+}
+
+.aieh-message-modal__value {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/*
+ * The text-emphasis token, not --bs-danger: plain danger red on the reader's
+ * tertiary background measured 4.29:1, under WCAG's 4.5 — found by the
+ * failed-row axe scan in 06-accessibility (QA audit 2026-09-02 §5.11).
+ */
+.aieh-message-modal__failure {
+	margin-left: var( --aieh-spacing-sm );
+	color: var( --bs-danger-text-emphasis );
+}
+
+/*
+ * No height of its own beyond a sliver: the frame is resized in JS, once
+ * loaded, to exactly the height its own content needs (see MessageContent's
+ * handleLoad) — the modal's own scrollable body is what caps the total
+ * height against the viewport, not this element. The 1px floor is what is on
+ * screen for the moment between the frame mounting and that measurement
+ * landing, rather than a fixed-size box out of proportion with a short
+ * message; min-height is a floor under a measurement that comes back at 0.
+ */
+.aieh-message-modal__frame {
+	display: block;
+	width: 100%;
+	height: 1px;
+	min-height: 3rem;
+	border: 0;
+
+	/* The message paints its own background; a dark admin scheme must not show through it. */
+	background-color: #fff;
+}
+
+.aieh-message-modal__text {
+	margin: 0;
+	padding: var( --aieh-spacing-lg );
+	font-size: 0.875rem;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/*
+ * A resend's transcript is a footer, not part of the scrolling message: it
+ * stays pinned to the bottom of the dialog, and because .modal-content is a
+ * flex column with .modal-body as its one flexible child, the footer's own
+ * height is what pushes the body's available (and so its scrollable) height
+ * up — no manual measurement needed to keep the true bottom of the message
+ * reachable underneath it.
+ */
+.aieh-message-modal__transcript {
+	display: block;
+	padding: var( --aieh-spacing-md ) var( --aieh-spacing-lg );
+}
+
+.aieh-message-modal__steps {
+	font-size: 0.875rem;
+}
+
+.aieh-message-modal__transcript-result {
+	margin: var( --aieh-spacing-md ) 0 0;
+}
+
+.aieh-message-modal__transcript-error {
+	margin: var( --aieh-spacing-sm ) 0 0;
+	color: var( --bs-danger );
+}
+
+/*
+ * Printing this dialog rather than the wp-admin screen behind it. `.aieh-app-
+ * shell` is the SPA's one top-level element inside the mount point, and a
+ * portaled Modal renders as its sibling in the same mount point — hiding the
+ * shell is enough to leave only the open modal (and its backdrop) in the
+ * printed page, with no need to reach outside this bundle's own CSS scope to
+ * hide wp-admin's own chrome around it.
+ */
+@media print {
+	.aieh-app-shell {
+		display: none;
+	}
+
+	.modal-backdrop {
+		display: none;
+	}
+
+	/*
+	 * Bootstrap's .modal itself — not just .modal-dialog — is what actually
+	 * clips this: it is `position: fixed; height: 100%; overflow-y: auto;`,
+	 * a scrolling viewport of its own. Content past that viewport's one page
+	 * does not paginate onto a second printed page, it is simply gone —
+	 * resetting .modal-dialog/.modal-content/.modal-body alone still left the
+	 * clip in force one level up. `position: static` returns the dialog to
+	 * normal document flow, where print can paginate it like anything else.
+	 */
+	.aieh-message-modal.modal {
+		position: static;
+		height: auto;
+		overflow: visible;
+	}
+
+	.aieh-message-modal .modal-dialog,
+	.aieh-message-modal .modal-dialog-scrollable {
+		height: auto;
+		max-width: 100%;
+		margin: 0;
+	}
+
+	.aieh-message-modal .modal-content {
+		max-height: none;
+		overflow: visible;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.aieh-message-modal .modal-body {
+		overflow: visible;
+	}
+
+	.aieh-message-modal__actions {
+		display: none;
+	}
+}

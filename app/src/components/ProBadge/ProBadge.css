@@ -1,0 +1,21 @@
+/*
+ * Doubled with Bootstrap's own class, because `.badge` declares the colour and
+ * font size this overrides and load order between the two is not guaranteed.
+ * Sized to sit inside a tab label without disturbing the strip's rhythm.
+ *
+ * White on --aieh-pro-purple measures 5.62:1, which this type size needs — see
+ * the token's own note in tokens.css before changing either value.
+ */
+.aieh-pro-badge.badge {
+	background-color: var( --aieh-pro-purple );
+	color: #fff;
+	font-size: 0.6875rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+/* Neutral, never a second brand colour: the purple marks PRO and nothing else. */
+.aieh-pro-badge--free.badge {
+	background-color: var( --bs-secondary );
+}

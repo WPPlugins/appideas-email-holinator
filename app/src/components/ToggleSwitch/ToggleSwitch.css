@@ -1,0 +1,147 @@
+/*
+ * The switch control — one definition of the look, wherever it is rendered from.
+ *
+ * Class selectors only, and no assumption about what encloses them: the build
+ * nests every rule here under whichever scope the bundle importing this file
+ * belongs to, so the same declarations dress the toolbar's server-rendered
+ * switches and anything the SPA later builds.
+ *
+ * Colour is the one thing a caller varies. `--aieh-switch-on` is what the track
+ * takes when the control is on, and the tone modifiers below are the values
+ * this plugin uses; nothing else here is meant to be overridden.
+ */
+.aieh-toggle-switch {
+	--aieh-switch-on: #0c4e80;
+	--aieh-switch-off: #8c8f94;
+	--aieh-switch-track-width: 44px;
+	--aieh-switch-track-height: 24px;
+	--aieh-switch-thumb-size: 18px;
+	--aieh-switch-thumb-inset: 3px;
+}
+
+/* Brand orange: on, and worth noticing. */
+.aieh-toggle-switch--warning {
+	--aieh-switch-on: #f7943f;
+}
+
+/* On, and changing whether a message arrives. */
+.aieh-toggle-switch--danger {
+	--aieh-switch-on: #d63638;
+}
+
+.aieh-toggle-switch__control {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	cursor: pointer;
+	user-select: none;
+}
+
+/*
+ * Visually hidden, but still the real control: it is what a keyboard operates,
+ * what a screen reader announces, and what the track below reads its state from.
+ */
+.aieh-toggle-switch__input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	overflow: hidden;
+	clip: rect( 0 0 0 0 );
+	clip-path: inset( 50% );
+	white-space: nowrap;
+}
+
+.aieh-toggle-switch__track {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	flex: none;
+	width: var( --aieh-switch-track-width );
+	height: var( --aieh-switch-track-height );
+	margin: 0;
+	padding: 0;
+	background-color: var( --aieh-switch-off );
+	border-radius: 999px;
+	transition: background-color 0.16s ease;
+}
+
+.aieh-toggle-switch__thumb {
+	position: absolute;
+	top: var( --aieh-switch-thumb-inset );
+	left: var( --aieh-switch-thumb-inset );
+	display: block;
+	box-sizing: border-box;
+	width: var( --aieh-switch-thumb-size );
+	height: var( --aieh-switch-thumb-size );
+	margin: 0;
+	padding: 0;
+	background-color: #ffffff;
+	border-radius: 50%;
+	box-shadow: 0 1px 2px rgba( 16, 24, 40, 0.35 );
+	transition: transform 0.16s ease;
+}
+
+.aieh-toggle-switch__input:checked + .aieh-toggle-switch__track {
+	background-color: var( --aieh-switch-on );
+}
+
+.aieh-toggle-switch__input:checked
+	+ .aieh-toggle-switch__track
+	.aieh-toggle-switch__thumb {
+	transform: translateX(
+		calc(
+			var( --aieh-switch-track-width ) - var( --aieh-switch-thumb-size ) -
+				( var( --aieh-switch-thumb-inset ) * 2 )
+		)
+	);
+}
+
+/*
+ * An outline rather than a shadow ring, so the focus indicator picks up the
+ * tone the caller set without needing a second colour spelled out per tone.
+ */
+.aieh-toggle-switch__input:focus-visible + .aieh-toggle-switch__track {
+	outline: 2px solid var( --aieh-switch-on );
+	outline-offset: 2px;
+}
+
+.aieh-toggle-switch__input:disabled + .aieh-toggle-switch__track {
+	opacity: 0.6;
+}
+
+/*
+ * `.aieh-toggle-switch__control` says `cursor: pointer` unconditionally, but a
+ * disabled `<input>` gets its own `cursor: default` from the browser's own
+ * stylesheet — a rule that beats an ancestor's inherited value because it
+ * targets the input directly. The two disagreeing over the same pixels is
+ * what made the pointer flicker between the two as the mouse crossed the
+ * input's own hit area. Both rules below target the disabled state directly,
+ * rather than leaving any of it to inherit, so every pixel of a locked switch
+ * agrees on one cursor.
+ */
+.aieh-toggle-switch__input:disabled {
+	cursor: not-allowed;
+}
+
+.aieh-toggle-switch__control:has( .aieh-toggle-switch__input:disabled ) {
+	cursor: not-allowed;
+}
+
+.aieh-toggle-switch__label {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.aieh-toggle-switch__track,
+	.aieh-toggle-switch__thumb {
+		transition: none;
+	}
+}

@@ -1,0 +1,12 @@
+.aieh-bool-indicator {
+	display: inline-flex;
+	align-items: center;
+}
+
+.aieh-bool-indicator--yes {
+	color: var( --bs-success );
+}
+
+.aieh-bool-indicator--no {
+	color: var( --bs-danger );
+}

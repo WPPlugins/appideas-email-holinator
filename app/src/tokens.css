@@ -1,0 +1,109 @@
+/*
+ * The build rewrites `:root` onto the mount point, so this block both defines the
+ * design tokens and styles the app container itself. Bootstrap's `body` reset is
+ * rewritten the same way and would otherwise paint a white slab over wp-admin's
+ * canvas — the app sits on the admin background, and only the elements that need
+ * a surface of their own (cards, tables) opt back in.
+ */
+:root {
+	--aieh-spacing-sm: 0.5rem;
+	--aieh-spacing-md: 1rem;
+	--aieh-spacing-lg: 1.5rem;
+	--aieh-border-radius: 0.375rem;
+	--aieh-content-max-width: 1400px;
+
+	/*
+	 * The suite palette, owned by wordpress-icon-generator's icon-system.json
+	 * and shared with Site Syncinator — these are suite-wide values, not this
+	 * product's own, so they are copied rather than chosen here.
+	 *
+	 * The blue dresses the one control that leaves for a sales page. It is not
+	 * orange on purpose: orange is reserved for the single call to action on a
+	 * page whose job is conversion, and an admin panel is not that page.
+	 */
+	--aieh-brand-blue: #0c4e80;
+	--aieh-brand-blue-hover: #0a406a;
+
+	/*
+	 * The tier marker, and nothing else — never the product mark, or the colour
+	 * stops meaning "PRO" and starts meaning "Holinator".
+	 *
+	 * This is icon-system's `purple_deep`, not its `purple` (#AC87B4), and the
+	 * difference is an accessibility one rather than a taste one: the badge sets
+	 * ~11px type in white, and white on this value measures 5.62:1 — over the
+	 * 4.5:1 floor for normal text. White on #AC87B4 measures 3.05:1 and fails.
+	 * Collapsing the two purples would take the badge non-compliant silently.
+	 */
+	--aieh-pro-purple: #6f5d9e;
+
+	background-color: transparent;
+}
+
+/*
+ * wp-admin ships its own `.card` (WP 7.0 moved it to forms.css) which collides
+ * by name with Bootstrap's. Our build scopes every selector under
+ * #aieh-admin-app, so this ID-weighted rule outranks it. Bootstrap declares no
+ * padding or margin of its own, so those two leak through unopposed unless they
+ * are named here: the padding insets every header and full-bleed table away
+ * from the border it is meant to meet.
+ */
+.card {
+	max-width: none;
+	margin-top: 0;
+	padding: 0;
+}
+
+/*
+ * A dialog is the one surface where content meets its frame on all four sides,
+ * and Bootstrap's 1rem gutter reads cramped beside wp-admin's own chrome. Set on
+ * the block so every dialog in this mount shares one gutter.
+ */
+.modal {
+	--bs-modal-padding: var( --aieh-spacing-lg );
+	--bs-modal-header-padding-x: var( --aieh-spacing-lg );
+	--bs-modal-header-padding-y: var( --aieh-spacing-md );
+	--bs-modal-header-padding: var( --aieh-spacing-md ) var( --aieh-spacing-lg );
+}
+
+/*
+ * A tooltip's arrow ends flush against the control it points at, so anything
+ * that moves that control lands the arrow on the pointer — which fires mouseout,
+ * hides the tooltip, uncovers the control, and shows it again, forever. Nothing
+ * in a tooltip is interactive, so taking it out of hit-testing ends the loop.
+ */
+.tooltip {
+	pointer-events: none;
+}
+
+/*
+ * A dialog title is an h2 here for the heading outline, which would otherwise
+ * take Bootstrap's fluid h2 size — around 35px on a wide screen, three times the
+ * body copy beneath it.
+ */
+.modal-title {
+	font-size: 1.25rem;
+}
+
+/*
+ * wp-admin styles bare checkboxes and radios in forms.css, and the `.card` leak
+ * repeats exactly: the ID-weighted Bootstrap rules outrank it only for properties
+ * Bootstrap itself declares. The checked `::before` is not one — core paints its
+ * own dashicon tick straight over Bootstrap's background tick.
+ */
+.form-check-input:checked::before {
+	content: none;
+}
+
+/* Pin the box in rem so a control cannot be resized by the type around it. */
+.form-check-input {
+	width: 1rem;
+	height: 1rem;
+}
+
+/*
+ * The corner is em-sized too, and Bootstrap sets it per input type — so this has
+ * to be matched on the type as well to reach it.
+ */
+.form-check-input[type="checkbox"] {
+	border-radius: 0.25rem;
+}

@@ -1,0 +1,153 @@
+.aieh-log-table {
+	--bs-table-hover-bg: var( --bs-tertiary-bg );
+
+	margin-bottom: 0;
+	font-size: 0.875rem;
+	vertical-align: middle;
+}
+
+/*
+ * The table is full-bleed to the panel's edges (Log.css), but Bootstrap's cell
+ * padding alone leaves text just 0.5rem from that edge. The first and last
+ * cell get the card's own gutter back so content clears the edge without
+ * losing the full-bleed row background.
+ */
+.aieh-log-table > :not( caption ) > * > :first-child {
+	padding-left: var( --aieh-spacing-lg );
+}
+
+.aieh-log-table > :not( caption ) > * > :last-child {
+	padding-right: var( --aieh-spacing-lg );
+}
+
+/* The whole row is the target, so it says so. */
+.aieh-log-table__row {
+	cursor: pointer;
+}
+
+.aieh-log-table__date {
+	white-space: nowrap;
+}
+
+/*
+ * A long recipient list or subject line has to give way before the status and
+ * the bin do, so those two are sized to their content and these are capped.
+ */
+.aieh-log-table__recipients,
+.aieh-log-table__subject {
+	max-width: 22rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.aieh-log-table__status,
+.aieh-log-table__actions,
+.aieh-log-table__actions-heading {
+	width: 1%;
+	white-space: nowrap;
+}
+
+.aieh-log-table__actions {
+	text-align: end;
+}
+
+/*
+ * The subject sits in the row's own type rather than reading as a hyperlink —
+ * the row is already the target, and a table of blue underlines is noise.
+ */
+.aieh-log-table__open.btn {
+	padding: 0;
+	border: 0;
+	color: inherit;
+	font-size: inherit;
+	text-align: start;
+	vertical-align: baseline;
+	text-decoration: none;
+}
+
+.aieh-log-table__open.btn:hover,
+.aieh-log-table__open.btn:focus-visible {
+	color: var( --bs-link-hover-color );
+	text-decoration: underline;
+}
+
+.aieh-log-table__clip {
+	margin-left: var( --aieh-spacing-sm );
+	color: var( --bs-secondary-color );
+	vertical-align: baseline;
+}
+
+/* A bare icon: no border, no fill, and no box until it is hovered or focused. */
+.aieh-log-table__delete.btn {
+	padding: 0.25rem 0.375rem;
+	border: 0;
+	color: var( --bs-secondary-color );
+	line-height: 1;
+	text-decoration: none;
+}
+
+.aieh-log-table__delete.btn:hover,
+.aieh-log-table__delete.btn:focus-visible {
+	color: var( --bs-danger );
+}
+
+/*
+ * A column heading is a button so it can be clicked, but it reads as one of
+ * the table's own labels rather than as a link sitting inside it.
+ */
+.aieh-log-table__sort.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0;
+	border: 0;
+	color: inherit;
+	font-weight: inherit;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.aieh-log-table__sort.btn:hover,
+.aieh-log-table__sort.btn:focus-visible {
+	color: var( --bs-link-hover-color );
+}
+
+/* Two carets, stacked tight, standing in for a single "sortable" glyph. */
+.aieh-log-table__sort-icons {
+	display: inline-flex;
+	flex-direction: column;
+	line-height: 0.5;
+}
+
+.aieh-log-table__sort-icon {
+	font-size: 0.6rem;
+	opacity: 0.35;
+}
+
+.aieh-log-table__sort.btn:hover .aieh-log-table__sort-icon {
+	opacity: 0.6;
+}
+
+.aieh-log-table__sort-icon--active {
+	font-size: 0.75rem;
+	opacity: 1;
+}
+
+.aieh-log-table__wrap {
+	position: relative;
+}
+
+/* A page still loading behind this one: inert, and faded under its spinner. */
+.aieh-log-table--refreshing {
+	pointer-events: none;
+	opacity: 0.5;
+}
+
+.aieh-log-table__overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}

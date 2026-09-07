@@ -1,0 +1,207 @@
+.aieh-get-pro {
+	display: flex;
+	flex-direction: column;
+	gap: var( --aieh-spacing-lg );
+}
+
+/*
+ * No hairline on the opening block. It is the first thing on the panel and
+ * nothing sits above it to be divided from, so the border was drawing a lid
+ * rather than a boundary. The white surface stays — it still separates the
+ * block from wp-admin's grey canvas, which is the job the border was getting
+ * credit for. The feature cards and the table keep theirs: those are repeated
+ * units in a set, and a set needs its members bounded.
+ */
+.aieh-get-pro__hero {
+	border: 0;
+}
+
+/*
+ * The block is a column of three: the mark-and-naming row, the reassurance, and
+ * the call to action. Everything below the first row ranges from the mark's
+ * left edge, which is what `align-items: flex-start` buys — the button and the
+ * small print start where the tile starts rather than indenting under the
+ * paragraph.
+ *
+ * `width: fit-content` with auto inline margins is what centres the block, and
+ * it has to be done here rather than with `justify-content` on a row: the
+ * column's width is set by its widest child (the lede row), and only a
+ * shrink-wrapped box can be centred against the panel. `max-width: 100%` is the
+ * guard — fit-content resolves to max-content when there is room, so without it
+ * a narrow panel would be given a box wider than itself.
+ *
+ * Note what this does NOT do: the copy stays left-ranged. The paragraph keeps
+ * its straight left edge to return to, and only the block moves. Without the
+ * centring the group pins to the left of a panel that can run past 1300px while
+ * the text is capped at its 46rem measure, leaving a wide dead area to the right
+ * that reads as something failing to load rather than as whitespace.
+ */
+.aieh-get-pro__hero-body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var( --aieh-spacing-md );
+	width: fit-content;
+	max-width: 100%;
+	margin-inline: auto;
+}
+
+/*
+ * `flex-start` rather than `center` on the cross axis: the mark is as tall as
+ * the naming column beside it, so the two agree at the top and part company at
+ * the bottom only as the intro reflows. Top is the edge a reader can see as
+ * deliberate; centring would put the tile a few pixels off at every width and
+ * square at none.
+ */
+.aieh-get-pro__hero-lede {
+	display: flex;
+	align-items: flex-start;
+	gap: var( --aieh-spacing-lg );
+}
+
+/*
+ * The tile is fixed art with its own aspect ratio, so it must neither stretch
+ * to the row's height nor be squeezed when the text is long — flex would do
+ * both without these.
+ */
+.aieh-get-pro__mark {
+	flex: 0 0 auto;
+	align-self: flex-start;
+}
+
+/*
+ * min-width: 0 — a flex item's `auto` minimum is its content, which lets a long
+ * unbroken string push the column wider than the card.
+ */
+.aieh-get-pro__hero-text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var( --aieh-spacing-md );
+	min-width: 0;
+}
+
+.aieh-get-pro__title {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+/* A measure, not a width: the pitch is a paragraph and reads like one. */
+.aieh-get-pro__intro {
+	max-width: 46rem;
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+}
+
+/*
+ * No measure on these two: they are the block's closing lines and run the full
+ * width of what is above them. Capping them at the intro's 46rem would stop them
+ * short of the paragraph's own right edge, and a shorter line under the longer
+ * one would read as a second, narrower column rather than as the end of this one.
+ *
+ * The licence note is short enough today that it would not drive the width on
+ * its own. It gets the rule anyway: the next person to reword it has no way to
+ * know the constraint exists, and this makes the line structurally incapable of
+ * widening the block rather than merely unlikely to.
+ *
+ * `width: 0` with `min-width: 100%` rather than `align-self: stretch`, and the
+ * difference is not cosmetic. The block above is shrink-wrapped, so its width is
+ * whatever its widest child asks for — and this sentence, unwrapped, asks for
+ * more than the lede row does. It would set the block's width itself and hang
+ * past the paragraph's right edge. A zero width contributes nothing to that
+ * intrinsic measurement, leaving the lede row to size the block; the percentage
+ * minimum is ignored while the parent is being measured and applied once it is,
+ * which fills the width the lede settled on. The alternative was a `calc()`
+ * naming the mark's edge length, which would have put that number in two files
+ * and made the layout drift the first time only one of them moved.
+ */
+.aieh-get-pro__reassurance,
+.aieh-get-pro__licence {
+	width: 0;
+	min-width: 100%;
+	margin: 0;
+	font-size: 0.875rem;
+	color: var( --bs-secondary-color );
+}
+
+/*
+ * Under a narrow panel the mark would leave the text a column too thin to set a
+ * paragraph in, so it goes back over the top — where it started, and where it
+ * belongs at this width.
+ */
+@media ( max-width: 600px ) {
+	.aieh-get-pro__hero-lede {
+		flex-direction: column;
+		gap: var( --aieh-spacing-md );
+	}
+}
+
+/*
+ * The one call to action wears the product's blue, not Bootstrap's. Scoped to
+ * this control rather than restyling .btn-primary, because every other primary
+ * button in the app is a verb inside the tool — resend, save, send a test — and
+ * this is the only one that leaves for a sales page. They should not look alike.
+ */
+.aieh-get-pro__cta.btn-primary {
+	--bs-btn-bg: var( --aieh-brand-blue );
+	--bs-btn-border-color: var( --aieh-brand-blue );
+	--bs-btn-hover-bg: var( --aieh-brand-blue-hover );
+	--bs-btn-hover-border-color: var( --aieh-brand-blue-hover );
+	--bs-btn-active-bg: var( --aieh-brand-blue-hover );
+	--bs-btn-active-border-color: var( --aieh-brand-blue-hover );
+}
+
+.aieh-get-pro__feature {
+	height: 100%;
+}
+
+.aieh-get-pro__feature-title {
+	margin: 0 0 var( --aieh-spacing-sm );
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.aieh-get-pro__feature-body {
+	margin: 0;
+	color: var( --bs-secondary-color );
+}
+
+.aieh-get-pro__table-title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+/* The card already draws the outer edge, so the table only rules between rows. */
+.aieh-get-pro__table {
+	margin: 0;
+}
+
+.aieh-get-pro__table thead th {
+	font-size: 0.8125rem;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var( --bs-secondary-color );
+}
+
+/* The two tier columns hold marks and short phrases; the feature name takes the rest. */
+.aieh-get-pro__table th:not( :first-child ),
+.aieh-get-pro__table td {
+	width: 22%;
+}
+
+.aieh-get-pro__table tbody th {
+	font-weight: 400;
+}
+
+.aieh-get-pro__offer-text {
+	color: var( --bs-secondary-color );
+}
+
+.aieh-get-pro__close {
+	display: flex;
+	justify-content: center;
+}

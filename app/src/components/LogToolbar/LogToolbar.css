@@ -1,0 +1,48 @@
+.aieh-log-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var( --aieh-spacing-md );
+	margin: 0 var( --aieh-spacing-lg ) var( --aieh-spacing-md );
+}
+
+.aieh-log-toolbar__search {
+	max-width: 20rem;
+}
+
+/*
+ * The toolbar's own `justify-content: space-between` only reads two children —
+ * search on one end, this on the other — so the refresh and download buttons
+ * are grouped into one flex item rather than each competing for a share of
+ * the space between them.
+ */
+.aieh-log-toolbar__actions {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var( --aieh-spacing-sm );
+}
+
+/* A bare icon: no border, no fill, and no box until it is hovered or focused. */
+.aieh-log-toolbar__refresh.btn,
+.aieh-log-toolbar__csv.btn {
+	flex-shrink: 0;
+	padding: 0.25rem;
+	border: 0;
+	color: var( --bs-secondary-color );
+	font-size: 2rem;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.aieh-log-toolbar__refresh.btn:hover,
+.aieh-log-toolbar__refresh.btn:focus-visible,
+.aieh-log-toolbar__csv.btn:hover,
+.aieh-log-toolbar__csv.btn:focus-visible {
+	color: var( --bs-primary );
+}
+
+.aieh-log-toolbar__refresh.btn:disabled,
+.aieh-log-toolbar__csv.btn:disabled {
+	opacity: 0.4;
+}

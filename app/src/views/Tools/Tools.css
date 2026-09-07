@@ -1,0 +1,95 @@
+/* Bootstrap's row is a flex container, so a plain row-gap spaces the two
+ * cards vertically once they wrap to one column on a narrow viewport —
+ * without it, only the row's horizontal gutter would apply. */
+.aieh-tools__row {
+	row-gap: var( --aieh-spacing-lg );
+}
+
+/* row-gap only spaces columns inside one Row — each Row is its own flex
+ * container, so a second Row (the Advanced routing card) butts straight up
+ * against the one above it without this. Matches the same --aieh-spacing-lg
+ * the row-gap above already uses, so every gap in this layout agrees. */
+.aieh-tools__row + .aieh-tools__row {
+	margin-top: var( --aieh-spacing-lg );
+}
+
+.aieh-tools__card-title {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.aieh-tools__facts {
+	display: flex;
+	flex-direction: column;
+	gap: var( --aieh-spacing-sm );
+	margin: 0;
+}
+
+.aieh-tools__fact {
+	display: flex;
+	align-items: center;
+	gap: var( --aieh-spacing-sm );
+}
+
+/* A fixed label column keeps every badge on one left edge. */
+.aieh-tools__fact-label {
+	flex: 0 0 12rem;
+	font-weight: 600;
+}
+
+/*
+ * These match AIEH_Toggle_Switch's own TONE_DANGER / TONE_WARNING colours
+ * exactly (app/src/components/ToggleSwitch/ToggleSwitch.css) — the badge and
+ * the toolbar switch it reports on have to read as one control, not two.
+ *
+ * The text colours are not both white, and the difference is not decorative.
+ * White on the brand orange is 2.26:1, which fails WCAG AA outright; the
+ * toolbar solved the same orange by putting a black mark on it (7.6:1), and
+ * StatusBadge.css solves it for the Failed badge the same way. Dark text here
+ * keeps the orange exactly as it is and reads at about 9.5:1.
+ */
+.aieh-tools__badge--danger {
+	color: #fff;
+	background-color: #d63638;
+}
+
+.aieh-tools__badge--warning {
+	color: var( --bs-dark );
+	background-color: #f7943f;
+}
+
+.aieh-tools__fact-value {
+	margin: 0;
+}
+
+.aieh-tools__help {
+	color: var( --bs-secondary-color );
+}
+
+.aieh-tools__beaker {
+	margin-right: var( --aieh-spacing-sm );
+}
+
+.aieh-tools__transcript {
+	margin-top: var( --aieh-spacing-md );
+}
+
+.aieh-tools__transcript-stage {
+	margin-top: var( --aieh-spacing-sm );
+	color: var( --bs-secondary-color );
+	text-align: center;
+}
+
+.aieh-tools__steps {
+	font-size: 0.875rem;
+}
+
+.aieh-tools__result {
+	margin: var( --aieh-spacing-md ) 0 0;
+}
+
+.aieh-tools__result-error {
+	margin: var( --aieh-spacing-sm ) 0 0;
+	color: var( --bs-danger );
+}

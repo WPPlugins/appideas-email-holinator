@@ -1,0 +1,331 @@
+/*
+ * The toolbar node and the panel it reveals.
+ *
+ * Every rule is written under the node's own id, and the build adds
+ * `#wpadminbar` in front of it. That is not belt-and-braces: wp-admin's
+ * admin-bar.css styles the toolbar's descendants with selectors like
+ * `#wpadminbar .quicklinks a`, which a single class of ours would lose to. Two
+ * ids always outrank one, so anchoring on the node id is what keeps this file
+ * from being a specificity argument.
+ *
+ * The id below is AIEH_Admin_Bar::NODE_ID with the `wp-admin-bar-` prefix
+ * WP_Admin_Bar puts in front of every node — tests/e2e/specs/20-admin-bar.spec.js
+ * fails if the two ever disagree.
+ */
+#wp-admin-bar-aieh-holinator {
+	--aieh-adminbar-surface: #ffffff;
+	--aieh-adminbar-band: #f6f7f7;
+	--aieh-adminbar-band-hover: #eaebec;
+	--aieh-adminbar-ink: #1b1b1b;
+	--aieh-adminbar-line: #dcdcde;
+	--aieh-adminbar-blue: #0c4e80;
+	--aieh-adminbar-blue-dark: #08375a;
+	--aieh-adminbar-orange: #f7943f;
+	--aieh-adminbar-red: #d63638;
+	--aieh-adminbar-icon-size: 20px;
+	--aieh-adminbar-gutter: 14px;
+}
+
+/*
+ * The mark is worn as a mask rather than drawn, so one `color` paints it — the
+ * toolbar is not something wp-admin's svg-painter.js recolours, and each state
+ * below needs the glyph in a different colour against its own background.
+ */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__icon,
+#wp-admin-bar-aieh-holinator .aieh-adminbar__mark {
+	display: block;
+	box-sizing: border-box;
+	flex: none;
+	background-color: currentColor;
+	-webkit-mask-image: var( --aieh-adminbar-icon );
+	mask-image: var( --aieh-adminbar-icon );
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+/*
+ * Centred by the flex line, never by margins. `.ab-item` carries no top padding
+ * or border, so a margin on the mark has nothing to collapse against: it escapes
+ * the box and pushes the whole coloured item down instead of insetting the mark
+ * — which hung the state colour below the toolbar. A flex container does not
+ * margin-collapse with its children, and leaving the height to core keeps the
+ * item the same 32px as every other one (46px under core's own phone breakpoint).
+ */
+#wp-admin-bar-aieh-holinator > .ab-item {
+	display: flex;
+	align-items: center;
+	margin: 0;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__icon {
+	width: var( --aieh-adminbar-icon-size );
+	height: var( --aieh-adminbar-icon-size );
+	margin: 0;
+}
+
+/* Mail is leaving and being recorded: worth noticing, not worth alarm. */
+#wp-admin-bar-aieh-holinator.aieh-adminbar--logging > .ab-item {
+	background-color: var( --aieh-adminbar-orange );
+	color: var( --aieh-adminbar-ink );
+}
+
+/* Mail is being held. Outranks logging, whatever the other switch says. */
+#wp-admin-bar-aieh-holinator.aieh-adminbar--blocking > .ab-item {
+	background-color: var( --aieh-adminbar-red );
+	color: #ffffff;
+}
+
+/* Core removes the outline from an item with no link behind it. */
+#wp-admin-bar-aieh-holinator > .ab-item:focus-visible {
+	outline: 2px solid #72aee6;
+	outline-offset: -2px;
+}
+
+/*
+ * `overflow: hidden` is what lets the header and footer bands run edge to edge
+ * and still be clipped by the panel's rounded corners — which is also why the
+ * panel itself carries no padding, and each band brings its own.
+ */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__panel {
+	position: absolute;
+	top: var( --wp-admin--admin-bar--height, 32px );
+	left: 0;
+	z-index: 99999;
+	display: none;
+	overflow: hidden;
+	box-sizing: border-box;
+
+	/* Wide enough for a label a translation has grown, and no wider. */
+	width: 250px;
+	margin: 0;
+	padding: 0;
+	background-color: var( --aieh-adminbar-surface );
+	border: 1px solid var( --aieh-adminbar-line );
+	border-radius: 6px;
+	box-shadow: 0 10px 28px rgba( 0, 0, 0, 0.22 );
+	color: var( --aieh-adminbar-ink );
+	line-height: 1.5;
+	text-align: left;
+	cursor: default;
+}
+
+/*
+ * Focus-within is what makes the panel keyboard-operable: the node itself takes
+ * focus, which shows the panel, which puts the switches in the tab order. These
+ * also override the `hidden` attribute the panel ships with, which is what keeps
+ * it invisible on a page this stylesheet never reached.
+ */
+#wp-admin-bar-aieh-holinator:hover .aieh-adminbar__panel,
+#wp-admin-bar-aieh-holinator:focus-within .aieh-adminbar__panel {
+	display: block;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__header {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	gap: 8px;
+	margin: 0;
+	padding: 10px var( --aieh-adminbar-gutter );
+	background-color: var( --aieh-adminbar-band );
+	border-bottom: 1px solid var( --aieh-adminbar-line );
+}
+
+/* Brand blue, so the panel is signed rather than just labelled. */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__mark {
+	width: 18px;
+	height: 18px;
+	color: var( --aieh-adminbar-blue );
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__name {
+	color: var( --aieh-adminbar-ink );
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__body {
+	box-sizing: border-box;
+	margin: 0;
+	padding: var( --aieh-adminbar-gutter );
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__controls {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__controls[aria-busy="true"] {
+	opacity: 0.6;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__message {
+	margin: 12px 0 0;
+	color: var( --aieh-adminbar-red );
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+/* Nothing has gone wrong yet, so there is nothing to leave a gap for. */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__message:empty {
+	display: none;
+}
+
+/*
+ * The whole footer band is the link, so what an administrator can click is the
+ * row they can see — a line of blue text in a panel of controls reads as a
+ * caption, not as somewhere to go.
+ */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	box-sizing: border-box;
+	gap: 8px;
+	height: auto;
+	margin: 0;
+	padding: 11px var( --aieh-adminbar-gutter );
+	background-color: var( --aieh-adminbar-band );
+	border-top: 1px solid var( --aieh-adminbar-line );
+	color: var( --aieh-adminbar-blue );
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__link:hover,
+#wp-admin-bar-aieh-holinator .aieh-adminbar__link:focus {
+	background-color: var( --aieh-adminbar-band-hover );
+	color: var( --aieh-adminbar-blue-dark );
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__link:hover .aieh-adminbar__link-label,
+#wp-admin-bar-aieh-holinator .aieh-adminbar__link:focus .aieh-adminbar__link-label {
+	text-decoration: underline;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__link:focus-visible {
+	outline: 2px solid var( --aieh-adminbar-blue );
+	outline-offset: -2px;
+}
+
+/*
+ * `#wpadminbar *` sets a font-family, and it outranks the `.dashicons` rule that
+ * would otherwise pick the icon font — without naming the family again here the
+ * arrow renders as its raw codepoint.
+ */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__link .dashicons {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	font-family: dashicons;
+	font-size: 16px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	#wp-admin-bar-aieh-holinator .aieh-adminbar__link {
+		transition: none;
+	}
+}
+
+/*
+ * The save confirmation. It is a child of the node rather than of the panel, so
+ * it outlives the hover that raised it — and it sits under the toolbar rather
+ * than at the bottom of the screen, where the SPA's own shelf lives
+ * (app/src/components/ToastShelf/ToastShelf.css): on the Holinator screen both
+ * can be on screen at once, and one is the toolbar's answer, the other the
+ * page's.
+ *
+ * `#wpadminbar *` resets position, height, padding, box-sizing and
+ * border-radius on every descendant, which is why each of those is named again
+ * here rather than left to the shorthand above.
+ */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast {
+	position: fixed;
+	top: calc( var( --wp-admin--admin-bar--height, 32px ) + 12px );
+	right: 16px;
+	z-index: 99999;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	gap: 10px;
+	max-width: 320px;
+	height: auto;
+	margin: 0;
+	padding: 10px 12px;
+	background-color: var( --aieh-adminbar-surface );
+	border: 1px solid var( --aieh-adminbar-line );
+	border-left: 4px solid var( --aieh-adminbar-blue );
+	border-radius: 6px;
+	box-shadow: 0 10px 28px rgba( 0, 0, 0, 0.22 );
+	color: var( --aieh-adminbar-ink );
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: left;
+}
+
+/*
+ * The attribute the element carries between saves. Without this the rule above
+ * would win on specificity and show an empty toast permanently.
+ */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast[hidden] {
+	display: none;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast-message {
+	color: var( --aieh-adminbar-ink );
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/*
+ * `#wpadminbar *` sets a font-family that outranks the `.dashicons` rule, so
+ * every dashicon out here has to name the family again or it renders as its
+ * raw codepoint.
+ */
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast .dashicons {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	font-family: dashicons;
+	font-size: 18px;
+	line-height: 1;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast-icon {
+	color: var( --aieh-adminbar-blue );
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast-dismiss {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: auto;
+	margin: 0 0 0 auto;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 4px;
+	color: var( --aieh-adminbar-ink );
+	cursor: pointer;
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast-dismiss:hover,
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast-dismiss:focus {
+	color: var( --aieh-adminbar-blue );
+}
+
+#wp-admin-bar-aieh-holinator .aieh-adminbar__toast-dismiss:focus-visible {
+	outline: 2px solid var( --aieh-adminbar-blue );
+	outline-offset: 2px;
+}
