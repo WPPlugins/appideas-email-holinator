@@ -1,28 +1,9 @@
-const DependencyExtractionWebpackPlugin = require( '@wordpress/dependency-extraction-webpack-plugin' );
-const {
-	defaultRequestToExternal,
-	defaultRequestToHandle,
-} = require( '@wordpress/dependency-extraction-webpack-plugin/lib/util' );
 const prefixSelector = require( 'postcss-prefix-selector' );
 const path = require( 'path' );
 
 const WP_SCRIPTS_CONFIG = require.resolve(
 	'@wordpress/scripts/config/webpack.config'
 );
-
-// The admin screen is a standard wp-admin page, so window.React and
-// window.ReactDOM are never guaranteed to already be enqueued there. Bundle
-// React, ReactDOM, the JSX runtime, and react-router-dom directly into
-// admin.js so the app is self-contained. All other @wordpress packages
-// remain externals via the default DependencyExtractionWebpackPlugin behaviour.
-const BUNDLED_PACKAGES = new Set( [
-	'react',
-	'react-dom',
-	'react-dom/client',
-	'react/jsx-runtime',
-	'react/jsx-dev-runtime',
-	'react-router-dom',
-] );
 
 // Bootstrap ships unscoped `html`, `body`, and `:root` rules. Left alone they
 // would restyle the whole of wp-admin, so every selector the SPA bundle emits
@@ -57,30 +38,6 @@ function loadDefaultConfig() {
 	}
 
 	return require( WP_SCRIPTS_CONFIG );
-}
-
-/**
- * Builds a DependencyExtractionWebpackPlugin that leaves the bundled packages alone.
- *
- * @return {Object} A plugin instance for one compiler.
- */
-function bundlingExtractionPlugin() {
-	return new DependencyExtractionWebpackPlugin( {
-		requestToExternal( request ) {
-			if ( BUNDLED_PACKAGES.has( request ) ) {
-				// false → not undefined, so the default cascade is skipped,
-				// and the plugin does not emit an external for this module.
-				return false;
-			}
-			return defaultRequestToExternal( request );
-		},
-		requestToHandle( request ) {
-			if ( BUNDLED_PACKAGES.has( request ) ) {
-				return false;
-			}
-			return defaultRequestToHandle( request );
-		},
-	} );
 }
 
 /**
@@ -185,13 +142,10 @@ function bundle( { name, entry, scope } ) {
 			...defaultConfig.module,
 			rules: defaultConfig.module.rules.map( scopeCssTo( scope ) ),
 		},
-		plugins: defaultConfig.plugins
-			.filter(
-				( plugin ) =>
-					plugin.constructor.name !==
-					'DependencyExtractionWebpackPlugin'
-			)
-			.concat( bundlingExtractionPlugin() ),
+		// The default DependencyExtractionWebpackPlugin is kept as it is: React,
+		// ReactDOM and the JSX runtime load from WordPress's own scripts, never a
+		// copy inlined here — Plugin Check 2.2.0 rejects an inlined React.
+		plugins: defaultConfig.plugins,
 	};
 }
 

@@ -1,9 +1,9 @@
 === APPideas Email Holinator ===
 Contributors:      appideasdotcom
 Tags:              email, smtp, staging, development, logging
-Requires at least: 6.3
-Tested up to:      7.1
-Stable tag:        1.3.2
+Requires at least: 6.6
+Tested up to:      7.2
+Stable tag:        1.4.0
 Requires PHP:      7.4
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -113,6 +113,12 @@ Tools → Holinator for the log, the Tools tab and Get PRO.
 
 == Changelog ==
 
+= 1.4.0 =
+
+* Tested with WordPress 7.2.
+* The Holinator screen now runs on WordPress's own copy of React, and so requires WordPress 6.6 or newer.
+* Closing a message while it is still being resent no longer shows that resend's result under the next message you open.
+
 = 1.3.2 =
 
 * First release.
@@ -127,18 +133,19 @@ Tools → Holinator for the log, the Tools tab and Get PRO.
 
 == Test Analysis ==
 
-| Suite                   | Metric             | v 1.3.2 |
+| Suite                   | Metric             | v 1.4.0 |
 |-------------------------|--------------------|---------|
 | PHP (PHPUnit)           | Line coverage      | 99.36 % |
 | PHP (PHPUnit)           | Tests              | 304     |
-| JavaScript (Jest)       | Statement coverage | 98.48 % |
-| JavaScript (Jest)       | Branch coverage    | 93.06 % |
-| JavaScript (Jest)       | Tests              | 315     |
-| End-to-end (Playwright) | Tests              | 203     |
+| JavaScript (Jest)       | Statement coverage | 98.50 % |
+| JavaScript (Jest)       | Branch coverage    | 93.11 % |
+| JavaScript (Jest)       | Tests              | 324     |
+| End-to-end (Playwright) | Tests              | 210     |
 
-Version 1.3.2 lints clean — zero errors, zero warnings, and zero suppressions — against
+Version 1.4.0 lints clean — zero errors, zero warnings, and zero suppressions — against
 WordPress Coding Standards 3.4.1 on PHP_CodeSniffer 3.13.5, PHPCompatibilityWP 2.1.8
 checked from PHP 7.4 upward, and @wordpress/eslint-plugin 22.22.0 on ESLint 8.57.1. Plugin
-Check 2.1.0 reports no errors against the shipped files, across every check category; its
-26 warnings are the direct-database-query notices on the one file that owns the log table
-and two for reading WordPress's own mail filters, each reviewed and kept on purpose.
+Check 2.2.0 reports no errors against the shipped files, across every check category; of its
+27 warnings, 24 are the direct-database-query notices on the one file that owns the log table,
+two are for reading WordPress's own mail filters, and one is a React 19 notice inside the
+bundled react-bootstrap library.

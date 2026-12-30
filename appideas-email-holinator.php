@@ -3,13 +3,13 @@
  * Plugin Name: APPideas Email Holinator
  * Plugin URI:  https://appideas.com/email-holinator/
  * Description: Hold outbound email before it leaves this site, and keep a log of what was stopped.
- * Version:     1.3.2
+ * Version:     1.4.0
  * Author:      appideasdotcom
  * Author URI:  https://appideas.com
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: appideas-email-holinator
- * Requires at least: 6.3
+ * Requires at least: 6.6
  * Requires PHP: 7.4
  *
  * @package appideas-email-holinator
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'AIEH_VERSION', '1.3.2' );
+define( 'AIEH_VERSION', '1.4.0' );
 define( 'AIEH_FILE', __FILE__ );
 define( 'AIEH_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AIEH_URI', plugin_dir_url( __FILE__ ) );

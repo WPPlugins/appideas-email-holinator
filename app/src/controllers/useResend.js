@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import LogModel from '../models/LogModel';
 
 /**
@@ -19,6 +19,9 @@ function useResend( id ) {
 	const [ result, setResult ] = useState( null );
 	const [ error, setError ] = useState( null );
 
+	// Closing the modal or starting a newer resend retires the one in flight.
+	const attempt = useRef( 0 );
+
 	const open = useCallback( () => setShow( true ), [] );
 
 	const cancel = useCallback( () => setShow( false ), [] );
@@ -28,23 +31,32 @@ function useResend( id ) {
 			return;
 		}
 
+		attempt.current += 1;
+
+		const thisAttempt = attempt.current;
+		const settle = ( nextResult, nextError ) => {
+			if ( thisAttempt === attempt.current ) {
+				setResult( nextResult );
+				setError( nextError );
+				setSending( false );
+			}
+		};
+
 		setShow( false );
 		setSending( true );
 		setError( null );
 
 		try {
-			setResult( await LogModel.resend( id ) );
+			settle( await LogModel.resend( id ), null );
 		} catch ( resendError ) {
-			setResult( null );
-			setError( resendError.message );
-		} finally {
-			setSending( false );
+			settle( null, resendError.message );
 		}
 	}, [ id ] );
 
 	// Called when the modal itself closes, so a transcript from one message
-	// is never left on screen the next time a different message is opened.
+	// is never left on screen, and a resend still running never lands there.
 	const reset = useCallback( () => {
+		attempt.current += 1;
 		setShow( false );
 		setSending( false );
 		setResult( null );

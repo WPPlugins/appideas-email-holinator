@@ -53,6 +53,17 @@ class AIEH_Admin {
 	const SCRIPT_HANDLE = 'aieh-admin';
 
 	/**
+	 * WordPress script handles the SPA bundle needs loaded before it runs.
+	 *
+	 * React, ReactDOM and the JSX runtime are WordPress's own copies, never
+	 * inlined into admin.js — this must match app/dist/admin.asset.php, and
+	 * react-jsx-runtime is why the plugin requires WordPress 6.6.
+	 *
+	 * @var string[]
+	 */
+	const SCRIPT_DEPENDENCIES = array( 'react', 'react-dom', 'react-jsx-runtime', 'wp-i18n' );
+
+	/**
 	 * Handle of the enqueued SPA stylesheet.
 	 *
 	 * @var string
@@ -135,7 +146,7 @@ class AIEH_Admin {
 		wp_enqueue_script(
 			self::SCRIPT_HANDLE,
 			AIEH_URI . 'app/dist/admin.js',
-			array( 'wp-i18n' ),
+			self::SCRIPT_DEPENDENCIES,
 			AIEH_ASSET_VERSION,
 			true
 		);

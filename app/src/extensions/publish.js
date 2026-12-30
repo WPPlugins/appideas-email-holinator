@@ -28,12 +28,12 @@ import {
  * window.AIEH to exist already for its own top-level registerComponent()
  * calls to succeed before the first render happens.
  *
- * `vendor` carries the exact module instances this bundle bundled (React is
- * not a WordPress external here — see app/webpack.config.js's
- * BUNDLED_PACKAGES), so PRO's own build must map its React/ReactDOM/
- * react-bootstrap imports to these via webpack externals rather than
- * bundling its own copies: a second React instance cannot run hooks inside
- * this bundle's tree or read its contexts.
+ * `vendor` carries the exact module instances this bundle runs on — React
+ * and ReactDOM are WordPress's own scripts, react-bootstrap is bundled here —
+ * so PRO's own build must map its React/ReactDOM/react-bootstrap imports to
+ * these via webpack externals rather than bundling its own copies: a second
+ * React instance cannot run hooks inside this bundle's tree or read its
+ * contexts.
  *
  * @return {void}
  */
